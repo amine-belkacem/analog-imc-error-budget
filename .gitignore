@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Datasets and raw sweep outputs are downloaded or regenerated, never committed.
+data/
+results/raw/
