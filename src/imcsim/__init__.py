@@ -13,6 +13,7 @@ from imcsim.mapping import (
     quantize_to_levels,
     unmap_weights,
 )
+from imcsim.nodal import effective_conductance, first_order_currents, solve_column_currents
 from imcsim.pipeline import AnalogMVM, AnalogMVMConfig
 
 __all__ = [
@@ -26,7 +27,10 @@ __all__ = [
     "array_read_energy",
     "column_currents",
     "differential_currents",
+    "effective_conductance",
+    "first_order_currents",
     "map_weights",
     "quantize_to_levels",
+    "solve_column_currents",
     "unmap_weights",
 ]

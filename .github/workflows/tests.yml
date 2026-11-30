@@ -11,11 +11,19 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
+    env:
+      # The ngspice cross-check must run here, never be skipped silently.
+      IMCSIM_REQUIRE_NGSPICE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice -v | head -n 2
       - run: pip install -r requirements-dev.txt
       - run: pip install -e . --no-deps
       - run: python -m pytest -v

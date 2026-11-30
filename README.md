@@ -14,15 +14,24 @@ The goal of point 3 is a spec table a circuit designer could use, not just anoth
 
 ## Status
 
-**Milestone 0 (this commit): foundations.** Nothing about accuracy is claimed yet.
+No network accuracy is claimed yet.
 
-- Differential weight mapping (G+ - G-), optional finite conductance levels
-- Ideal crossbar (no wire resistance yet)
+**Milestone 0: foundations.**
+- Differential weight mapping (G+ - G-), with optional finite conductance levels
+- Ideal crossbar
 - Input DAC (mid-tread, keeps 0 exact) and column ADC (mid-rise, saturating)
-- Energy building blocks: Walden ADC energy, Joule energy of the array during a read
-- 45 tests, each expected value computed by hand in the test comments
+- Energy building blocks: Walden ADC energy, and the Joule energy of the array during a read
 
-Next: a nodal solver for wire resistance, checked against ngspice (milestone 1).
+**Milestone 1: wire resistance.**
+- Exact nodal solver, giving one effective matrix per programmed tile
+- Checked against ngspice to 2.4e-13 relative error on 18 random crossbars up to 64×64 (requirement: 1e-3)
+- Finding: the IR drop scales with N²·r·Gmax for every tile size, and the common first-order correction is only trustworthy below N²·r·Gmax ≈ 0.1. Details in [docs/ir_drop.md](docs/ir_drop.md).
+
+66 tests. Each expected value is computed by hand in the test comments, and the ngspice cross-check runs in CI.
+
+Next: the EuroSAT CNN on the ideal crossbar (milestone 2).
+
+![IR drop scaling](figures/ir_drop_scaling.png)
 
 The full plan, assumptions and success criteria are in [docs/spec.md](docs/spec.md).
 

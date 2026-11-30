@@ -60,7 +60,19 @@ def test_dac_is_applied():
     check_close(mvm(np.array([1.0, 0.3])), [1 / 6], what="y avec DAC 2 bits")
 
 
-@pytest.mark.parametrize("field, value", [("v_read", 0.0), ("x_max", -1.0), ("adc_full_scale", 0.0)])
+def test_wire_resistance_by_hand():
+    # W = [[1.0]] -> G+ = 101 uS, G- = 1 uS (one cell each, see test_mapping). r = 100 ohm.
+    # Single cell: T = G / (1 + 2 r G)
+    # T+ = 101e-6 / 1.0202 = 99.000196e-6 S ; T- = 1e-6 / 1.0002 = 0.99980004e-6 S
+    # y = (T+ - T-) / scale = 98.000396e-6 / 1e-4 = 0.98000396 (ideal: 1.0)
+    mvm = AnalogMVM(np.array([[1.0]]), config(r_wire=100.0))
+    check_close(mvm(np.array([1.0])), [0.98000396], rtol=1e-9, what="y avec fils 100 ohm")
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [("v_read", 0.0), ("x_max", -1.0), ("adc_full_scale", 0.0), ("r_wire", -1.0)],
+)
 def test_bad_config_is_rejected(field, value):
     with pytest.raises(ValueError):
         config(**{field: value})

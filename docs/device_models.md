@@ -14,6 +14,16 @@ This file records every modelling choice and where each number comes from. A par
 
 **Array energy.** Each cell dissipates v_i² · G_ij during t_read, with columns at virtual ground.
 
+## Wire resistance (milestone 1)
+
+**Topology.** Each row is driven from its left end, each column is read at its bottom end by a sense amplifier held at 0 V. One segment of resistance r sits between neighbouring cells, plus one between the driver and the first cell and one between the last cell and the amplifier. The access transistor of the 1T1R cell is folded into the cell conductance. G+ and G- are two separate arrays with identical wiring. Driving and reading from one side is the pessimistic layout. Double-sided drivers would roughly halve the drop, and I leave them out for now.
+
+**Exact solve.** Nodal analysis on the 2·N·M internal nodes, sparse LU (SuperLU, MMD_AT_PLUS_A ordering). Since the circuit is linear, a tile is summarised by an effective matrix T with I = V @ T, computed once after programming. Cost measured on my PC: about 0.1 s for a 64×64 tile, 1 s for 128×128 and 10 s for 256×256.
+
+**Cheap model, for comparison.** First order: wire currents taken from the ideal cell currents, voltage drops summed along rows and columns, cell currents recomputed once. Its error is second order in r (checked by a test: halving r divides the error by about 4).
+
+**Validation.** ngspice 47 (local) and the Ubuntu package (CI) on the same netlists. Results are in [ir_drop.md](ir_drop.md).
+
 ## To fill in (milestone 3)
 
 Device presets (HfOx RRAM, PCM): conductance window, programming σ, read noise σ, number of reliable levels, stuck-at rates, wire resistance per cell. Each value will be cited with the paper, table or figure it comes from.

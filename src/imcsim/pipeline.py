@@ -4,7 +4,9 @@ y = W @ x is computed as
     v = DAC(x) / x_max * v_read                  (row voltages)
     I = v @ (G+ - G-) = v @ (scale * W.T)        (differential column currents)
     y = ADC(I) * x_max / (v_read * scale)        (back to weight * input units)
-With every converter disabled the result equals W @ x up to float64 rounding.
+With every converter disabled and no wire resistance, the result equals W @ x up
+to float64 rounding. With wire resistance, G+ and G- are replaced by their
+effective matrices (imcsim.nodal), computed once when the layer is programmed.
 """
 
 from __future__ import annotations
@@ -14,8 +16,8 @@ from dataclasses import dataclass
 import numpy as np
 
 from imcsim.converters import InputDAC, MidRiseADC
-from imcsim.crossbar import differential_currents
 from imcsim.mapping import ConductanceRange, map_weights
+from imcsim.nodal import effective_conductance
 
 
 @dataclass(frozen=True)
@@ -33,8 +35,12 @@ class AnalogMVMConfig:
     worst case rows * (g_max - g_min) * v_read, which never clips but wastes codes."""
     n_levels: int | None = None
     w_max: float | None = None
+    r_wire: float = 0.0
+    """Resistance (ohm) of one wire segment between neighbouring cells, rows and columns alike."""
 
     def __post_init__(self) -> None:
+        if not np.isfinite(self.r_wire) or self.r_wire < 0.0:
+            raise ValueError(f"r_wire must be finite and >= 0 ohm, got {self.r_wire}")
         if not np.isfinite(self.v_read) or self.v_read <= 0.0:
             raise ValueError(f"v_read must be finite and > 0 V, got {self.v_read}")
         if not np.isfinite(self.x_max) or self.x_max <= 0.0:
@@ -50,6 +56,10 @@ class AnalogMVM:
         self.config = config
         self.dw = map_weights(weights, config.g_range, w_max=config.w_max, n_levels=config.n_levels)
         rows = self.dw.shape[0]
+        # G+ and G- sit in two separate arrays with the same wires. With r_wire = 0
+        # the effective matrices are the conductances themselves.
+        self.t_pos = effective_conductance(self.dw.g_pos, config.r_wire)
+        self.t_neg = effective_conductance(self.dw.g_neg, config.r_wire)
 
         self.dac = (
             InputDAC(config.dac_bits, config.x_max, config.signed_inputs)
@@ -76,7 +86,8 @@ class AnalogMVM:
         if self.dac is not None:
             x = self.dac(x)
 
-        currents = differential_currents(x / cfg.x_max * cfg.v_read, self.dw)
+        v = x / cfg.x_max * cfg.v_read
+        currents = v @ self.t_pos - v @ self.t_neg
         if self.adc is not None:
             currents = self.adc(currents)
         return currents * self.output_per_ampere

@@ -1,0 +1,45 @@
+python 3.12.10, numpy 2.5.5, scipy 1.18.1, seed 2026
+A  N= 16 r=  1.0  draw 0  err=1.07e-14
+A  N= 16 r=  1.0  draw 1  err=1.24e-14
+A  N= 16 r=  1.0  draw 2  err=1.71e-14
+A  N= 16 r= 10.0  draw 0  err=1.30e-14
+A  N= 16 r= 10.0  draw 1  err=1.11e-14
+A  N= 16 r= 10.0  draw 2  err=1.41e-14
+A  N= 32 r=  1.0  draw 0  err=3.57e-14
+A  N= 32 r=  1.0  draw 1  err=5.87e-14
+A  N= 32 r=  1.0  draw 2  err=4.64e-14
+A  N= 32 r= 10.0  draw 0  err=2.55e-14
+A  N= 32 r= 10.0  draw 1  err=3.80e-14
+A  N= 32 r= 10.0  draw 2  err=2.92e-14
+A  N= 64 r=  1.0  draw 0  err=1.79e-13
+A  N= 64 r=  1.0  draw 1  err=2.36e-13
+A  N= 64 r=  1.0  draw 2  err=1.80e-13
+A  N= 64 r= 10.0  draw 0  err=6.76e-14
+A  N= 64 r= 10.0  draw 1  err=9.08e-14
+A  N= 64 r= 10.0  draw 2  err=9.17e-14
+A  worst relative error over 18 crossbars: 2.36e-13 (E2 limit 1e-3)
+B  N= 16 r*Gmax=1e-06 done
+B  N= 16 r*Gmax=1e-05 done
+B  N= 16 r*Gmax=1e-04 done
+B  N= 16 r*Gmax=1e-03 done
+B  N= 16 r*Gmax=1e-02 done
+B  N= 32 r*Gmax=1e-06 done
+B  N= 32 r*Gmax=1e-05 done
+B  N= 32 r*Gmax=1e-04 done
+B  N= 32 r*Gmax=1e-03 done
+B  N= 32 r*Gmax=1e-02 done
+B  N= 64 r*Gmax=1e-06 done
+B  N= 64 r*Gmax=1e-05 done
+B  N= 64 r*Gmax=1e-04 done
+B  N= 64 r*Gmax=1e-03 done
+B  N= 64 r*Gmax=1e-02 done
+B  N=128 r*Gmax=1e-06 done
+B  N=128 r*Gmax=1e-05 done
+B  N=128 r*Gmax=1e-04 done
+B  N=128 r*Gmax=1e-03 done
+B  N=128 r*Gmax=1e-02 done
+B  N=256 r*Gmax=1e-06 done
+B  N=256 r*Gmax=1e-05 done
+B  N=256 r*Gmax=1e-04 done
+B  N=256 r*Gmax=1e-03 done
+B  N=256 r*Gmax=1e-02 done
